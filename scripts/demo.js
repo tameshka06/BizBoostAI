@@ -1,83 +1,61 @@
 /**
- * BizBoostAI — AI Demo (fake AI, realistic UI)
+ * BizBoostAI — AI Demo
  */
 (function () {
   'use strict';
-
   const templates = {
     coffee: {
-      ad: '☕ Утро начинается с аромата!\nСвежий капучино + десерт −50% только сегодня.\nЗаходи в нашу кофейню в Шымкенте — студентам скидка 15%.\n#КофеШымкент #Студентам',
-      plan: 'Пн: Reels «как готовят капучино»\nВт: Stories с отзывами\nСр: Пост про атмосферу\nЧт: Акция «2=1»\nПт: TikTok trend\nСб-Вс: Live из кофейни',
-      promo: '«Студенческий час» — с 14:00 до 16:00 скидка 20% по студенческому билету + бесплатный Wi-Fi и розетки.',
-      tags: '#Шымкент #Кофейня #Капучино #Студентам #Акция #Казахстан #Кофе'
+      ad: '☕ Утро начинается с аромата!\nСвежий капучино + десерт −50% только сегодня.\nЗаходи в нашу кофейню в Шымкенте — студентам скидка 15%.',
+      plan: 'Пн: Reels\nВт: Stories\nСр: Пост\nЧт: Акция\nПт: TikTok\nСб-Вс: Live',
+      promo: '«Студенческий час» — скидка 20% по студенческому.',
+      tags: '#Шымкент #Кофейня #Казахстан'
     },
     default: {
-      ad: '🚀 Ваш бизнес заслуживает роста!\nПривлекайте клиентов с помощью точечной рекламы и контента, созданного под аудиторию Казахстана.\nНачните с бесплатного теста BizBoostAI.',
-      plan: 'Неделя 1: знакомство с брендом\nНеделя 2: полезный контент + CTA\nНеделя 3: акции и соцдоказательства\nНеделя 4: ретаргетинг и отзывы',
-      promo: 'Первым 50 клиентам — бонус или скидка 10% при подписке на Instagram + Telegram.',
-      tags: '#БизнесКазахстан #Маркетинг #AI #Реклама #Контент #Стартап'
+      ad: '🚀 Ваш бизнес заслуживает роста!\nНачните с бесплатного теста BizBoostAI.',
+      plan: 'Неделя 1: бренд\nНеделя 2: контент\nНеделя 3: акции\nНеделя 4: ретаргетинг',
+      promo: 'Первым 50 клиентам — скидка 10%.',
+      tags: '#БизнесКазахстан #AI #Маркетинг'
     }
   };
-
-  function detect(prompt) {
-    const p = prompt.toLowerCase();
-    if (p.includes('кофе') || p.includes('кофейн') || p.includes('coffee') || p.includes('қаһве')) return 'coffee';
+  function detect(p) {
+    p = (p || '').toLowerCase();
+    if (p.includes('кофе') || p.includes('coffee')) return 'coffee';
     return 'default';
   }
-
   function typeText(el, text, speed) {
-    return new Promise(resolve => {
+    return new Promise(function (resolve) {
       el.textContent = '';
-      let i = 0;
-      const timer = setInterval(() => {
-        if (i < text.length) {
-          el.textContent += text[i++];
-        } else {
-          clearInterval(timer);
-          resolve();
-        }
+      var i = 0;
+      var t = setInterval(function () {
+        if (i < text.length) el.textContent += text[i++];
+        else { clearInterval(t); resolve(); }
       }, speed || 12);
     });
   }
-
-  document.addEventListener('DOMContentLoaded', () => {
-    const btn = document.getElementById('generateBtn');
-    const input = document.getElementById('businessInput');
-    const loading = document.getElementById('loading');
-    const result = document.getElementById('result');
+  document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.getElementById('generateBtn');
+    var input = document.getElementById('businessInput');
+    var loading = document.getElementById('loading');
+    var result = document.getElementById('result');
     if (!btn || !input) return;
-
-    btn.addEventListener('click', async () => {
-      const prompt = input.value.trim();
-      if (!prompt) {
-        input.focus();
-        input.style.borderColor = '#F87171';
-        setTimeout(() => { input.style.borderColor = ''; }, 1500);
-        return;
-      }
-
-      result.classList.add('hidden');
-      loading.classList.remove('hidden');
+    btn.addEventListener('click', async function () {
+      var prompt = input.value.trim();
+      if (!prompt) { input.focus(); return; }
+      if (result) result.classList.add('hidden');
+      if (loading) loading.classList.remove('hidden');
       btn.disabled = true;
-
-      await new Promise(r => setTimeout(r, 1800 + Math.random() * 1000));
-
-      loading.classList.add('hidden');
-      result.classList.remove('hidden');
-
-      const key = detect(prompt);
-      const data = templates[key];
-
-      const adEl = document.getElementById('adText');
-      const planEl = document.getElementById('contentPlan');
-      const promoEl = document.getElementById('promoIdea');
-      const tagsEl = document.getElementById('hashtags');
-
-      if (adEl) await typeText(adEl, data.ad);
-      if (planEl) await typeText(planEl, data.plan, 8);
-      if (promoEl) await typeText(promoEl, data.promo, 10);
-      if (tagsEl) await typeText(tagsEl, data.tags, 15);
-
+      await new Promise(function (r) { setTimeout(r, 1500); });
+      if (loading) loading.classList.add('hidden');
+      if (result) result.classList.remove('hidden');
+      var data = templates[detect(prompt)];
+      var ad = document.getElementById('adText');
+      var plan = document.getElementById('contentPlan');
+      var promo = document.getElementById('promoIdea');
+      var tags = document.getElementById('hashtags');
+      if (ad) await typeText(ad, data.ad);
+      if (plan) await typeText(plan, data.plan, 8);
+      if (promo) await typeText(promo, data.promo, 10);
+      if (tags) await typeText(tags, data.tags, 15);
       btn.disabled = false;
     });
   });

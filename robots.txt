@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bizboostai.kz/sitemap.xml
+Sitemap: https://bizboostai-tamerlan-inc.vercel.app/sitemap.xml
